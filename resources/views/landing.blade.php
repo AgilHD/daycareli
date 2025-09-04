@@ -1,25 +1,16 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ config('app.name', 'Daycare Liyana') }}</title>
   @vite(['resources/css/app.css','resources/js/app.js'])
 </head>
-<body class="bg-gray-50 text-gray-800">
-  <header class="border-b bg-white">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-      <a href="{{ route('landing') }}" class="font-semibold text-xl">Daycare Liyana</a>
-      <nav class="flex gap-6">
-        <a href="{{ route('about') }}" class="hover:text-indigo-600">Tentang</a>
-        <a href="{{ route('pricing') }}" class="hover:text-indigo-600">Harga</a>
-        <a href="{{ route('login') }}" class="text-indigo-600 font-medium">Masuk</a>
-      </nav>
-    </div>
-  </header>
+<body class="bg-gray-50 text-gray-800 pt-16 overflow-x-hidden">
+  <x-navbar />
 
   <main>
-    <section class="bg-gradient-to-br from-indigo-500 to-purple-500 text-white">
+    <section id="home" class="bg-gradient-to-br from-indigo-500 to-purple-500 text-white">
       <div class="max-w-6xl mx-auto px-4 py-20 grid md:grid-cols-2 gap-10 items-center">
         <div>
           <h1 class="text-4xl md:text-5xl font-bold leading-tight">Tempat Terbaik Tumbuh Kembang Si Kecil</h1>
@@ -54,9 +45,15 @@
       </div>
     </section>
 
-    <!-- Pricing ringkas -->
-    <section class="max-w-6xl mx-auto px-4 py-16">
-      <h2 class="text-2xl font-bold mb-6">Paket Populer</h2>
+    <!-- About -->
+    <section id="about" class="max-w-6xl mx-auto px-4 py-16">
+      <h2 class="text-2xl font-bold mb-4">About</h2>
+      <p class="text-gray-700 max-w-3xl">Daycare Liyana menyediakan lingkungan aman, hangat, dan edukatif untuk anak usia dini. Dengan pengasuh tersertifikasi, rasio pendamping aman, serta kurikulum bermain-belajar yang menstimulasi perkembangan anak.</p>
+    </section>
+
+    <!-- Services/Pricing ringkas -->
+    <section id="services" class="max-w-6xl mx-auto px-4 py-16">
+      <h2 class="text-2xl font-bold mb-6">Layanan</h2>
       <div class="grid md:grid-cols-3 gap-6">
         @foreach ([
           ['title'=>'Harian','price'=>'Rp120.000/hari','features'=>['Durasi 8 jam','Snack & makan siang','Aktivitas terstruktur']],
@@ -124,8 +121,26 @@
         el.textContent = 'JS loaded';
         el.classList.add('text-green-600');
       }
+
+      // Navbar scroll transition: make background more solid and add shadow when scrolled
+      var header = document.getElementById('site-header');
+      var onScroll = function () {
+        if (!header) return;
+        if (window.scrollY > 10) {
+          header.classList.add('bg-white/95', 'shadow-lg');
+          header.classList.remove('bg-white/70');
+        } else {
+          header.classList.remove('bg-white/95', 'shadow-lg');
+          header.classList.add('bg-white/70');
+        }
+      };
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
     });
   </script>
+
+  <!-- Safelist classes for Tailwind purge -->
+  <span class="hidden bg-white/95 shadow-lg"></span>
 </body>
 </html>
 
